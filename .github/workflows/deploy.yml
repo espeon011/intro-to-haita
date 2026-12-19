@@ -1,0 +1,52 @@
+name: Deploy to GitHub Pages
+
+on:
+  # main ブランチに push されたとき
+  push:
+    branches: [main]
+  # Actions タブから手動で実行したとき
+  workflow_dispatch:
+
+# GitHub Pages へのデプロイに必要な権限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 連続で push したときにデプロイが重ならないようにする
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # 1. サイトをビルドする
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: 0.15.1
+
+      # 図の中の日本語 (Noto CJK) と fretwork 用のフォント (DejaVu Sans)
+      - name: Install fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-dejavu-core
+
+      - name: Build
+        run: typst compile --features bundle,html --format bundle main.typ dist
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  # 2. ビルドしたサイトを GitHub Pages に公開する
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
