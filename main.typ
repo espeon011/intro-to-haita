@@ -14,6 +14,11 @@
   html-renderer: new-hamber.html-renderer.with(
     sidebar-image: site-title,
   ),
+  paged-renderer: (..args) => {
+    show text.where(font: "lato"): set text(font: "Noto Serif CJK JP")
+    show text.where(font: "lete sans math"): set text(font: "New Computer Modern Math")
+    new-hamber.paged-renderer(..args)
+  },
   title: "My Book",
   lang: "ja",
   tree: (

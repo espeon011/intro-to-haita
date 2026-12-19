@@ -35,6 +35,8 @@ jobs:
 
       - name: Build
         run: typst compile --features bundle,html --format bundle main.typ dist
+      - name: Build PDF
+        run: typst compile --features bundle,html --format pdf main.typ dist/intro-to-haita.pdf
 
       - uses: actions/upload-pages-artifact@v5
         with:
