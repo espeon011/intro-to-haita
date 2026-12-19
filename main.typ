@@ -9,7 +9,6 @@
 })
 
 #book(
-  // base-url: "https://username.github.io/haita",
   base-url: "https://espeon011.github.io/intro-to-haita",
   html-renderer: new-hamber.html-renderer.with(
     sidebar-image: site-title,
